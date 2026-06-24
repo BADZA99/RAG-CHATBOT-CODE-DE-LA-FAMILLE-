@@ -6,6 +6,34 @@ Système RAG (Retrieval-Augmented Generation) : un chatbot juridique qui répond
 
 ---
 
+## Diagrammes
+
+![Architecture globale](graphiques/architecture_globale.png)
+*Architecture du systeme : 2 pipelines (ingestion + inference)*
+
+![Pipeline ingestion](graphiques/pipeline_ingestion.png)
+*Pipeline d'ingestion : 4 services du PDF aux vecteurs indexes*
+
+![Pipeline inference](graphiques/pipeline_inference.png)
+*Pipeline d'inference : de la question a la reponse citee*
+
+![Concept RAG](graphiques/rag_concept.png)
+*RAG vs LLM seul : pourquoi le RAG evite les hallucinations*
+
+![Prompt LLM](graphiques/prompt_structure.png)
+*Structure du prompt envoye au LLM (system + user + articles + question)*
+
+![Recherche vectorielle](graphiques/vector_search.png)
+*Recherche par similarite cosinus dans l'espace vectoriel*
+
+![Hybrid Search](graphiques/hybrid_search.png)
+*Hybrid Search : combinaison vectoriel + BM25*
+
+![Services](graphiques/services_overview.png)
+*Vue d'ensemble des 6 services*
+
+---
+
 ## 1. Qu'est-ce que le RAG ?
 
 Le **RAG (Retrieval-Augmented Generation)** est une architecture qui combine deux étapes :
