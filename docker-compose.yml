@@ -1,0 +1,26 @@
+services:
+  api:
+    build: .
+    container_name: rag_api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      COLLECTION_NAME: code_famille_senegal
+      CHROMADB_PATH: /app/chroma_data
+      EMBEDDING_MODEL: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+      EMBEDDING_DIM: 384
+      TOP_K: 4
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.mistral.ai/v1}
+      LLM_MODEL: ${LLM_MODEL:-mistral-small-latest}
+      HYBRID_SEARCH: "true"
+      RERANKING: "true"
+    volumes:
+      - ./data:/app/data
+      - ./static:/app/static
+      - chroma_data:/app/chroma_data
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+volumes:
+  chroma_data:

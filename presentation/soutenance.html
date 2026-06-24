@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chatbot RAG – Code de la Famille du Sénégal</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#f8fafc;color:#1e293b;overflow:hidden;height:100vh}
+.slide{display:none;width:100vw;height:100vh;padding:4rem 6rem;flex-direction:column;justify-content:center;position:relative}
+.slide.active{display:flex}
+.slide-number{position:absolute;bottom:2rem;right:3rem;font-size:0.85rem;color:#94a3b8}
+.bg-1{background:linear-gradient(135deg,#f0f9ff,#e0f2fe)}
+.bg-2{background:linear-gradient(135deg,#fefce8,#fffbeb)}
+h1{font-size:3.2rem;font-weight:800;line-height:1.2;margin-bottom:0.5rem;color:#0f172a}
+h1 .hl{background:linear-gradient(135deg,#0284c7,#6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+h2{font-size:2rem;font-weight:700;margin-bottom:1.5rem;color:#0284c7}
+h3{font-size:1.2rem;font-weight:600;margin-bottom:0.75rem;color:#475569}
+p{font-size:1.1rem;line-height:1.7;color:#475569;margin-bottom:1rem}
+.subtitle{font-size:1.3rem;color:#64748b;margin-top:0.5rem}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1.5rem}
+.card{background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:1.5rem;transition:0.2s}
+.card:hover{border-color:#0284c7;box-shadow:0 4px 12px rgba(2,132,199,0.08)}
+.card h3{color:#0284c7;font-size:1rem;margin-bottom:0.75rem}
+.card p{font-size:0.95rem;color:#64748b;margin:0}
+.card .big{font-size:2rem;font-weight:800;color:#0f172a;margin-bottom:0.25rem}
+.pipeline{display:flex;align-items:center;justify-content:center;gap:0.75rem;flex-wrap:wrap;margin:2rem 0}
+.pipe-step{background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:0.75rem 1.25rem;text-align:center;font-size:0.85rem;font-weight:600;color:#0369a1;min-width:100px}
+.pipe-arrow{color:#94a3b8;font-size:1.2rem}
+.tag{display:inline-block;padding:0.25rem 0.75rem;border-radius:999px;font-size:0.75rem;font-weight:600;margin:0.15rem}
+.tag-blue{background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd}
+.tag-green{background:#dcfce7;color:#15803d;border:1px solid #bbf7d0}
+.tag-purple{background:#ede9fe;color:#6d28d9;border:1px solid #ddd6fe}
+.tag-orange{background:#ffedd5;color:#c2410c;border:1px solid #fed7aa}
+ul{list-style:none;padding:0}
+ul li{padding:0.5rem 0;font-size:1.05rem;color:#475569;padding-left:1.5rem;position:relative}
+ul li::before{content:"▹";position:absolute;left:0;color:#0284c7;font-weight:700}
+.chart-container{width:100%;max-width:550px;margin:1.5rem auto}
+.nav{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;gap:0.5rem;z-index:100}
+.nav button{background:#ffffff;border:1px solid #e2e8f0;color:#475569;padding:0.6rem 1.2rem;border-radius:8px;cursor:pointer;font-size:0.85rem;transition:0.2s}
+.nav button:hover{background:#f8fafc;border-color:#0284c7;color:#0284c7}
+.nav .counter{color:#94a3b8;font-size:0.85rem;display:flex;align-items:center;padding:0 0.5rem}
+.glow{text-shadow:0 0 40px rgba(2,132,199,0.15)}
+.thank-you{font-size:3rem;font-weight:800;text-align:center;margin-bottom:1rem}
+.thank-you .hl{background:linear-gradient(135deg,#0284c7,#6366f1,#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.meta{font-size:0.85rem;color:#94a3b8;margin-top:1.5rem}
+a{color:#0284c7;text-decoration:none}
+.feature-list{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.feature-item{background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:1rem}
+.feature-item .label{font-size:0.8rem;color:#94a3b8;margin-bottom:0.25rem}
+.feature-item .value{font-size:1rem;font-weight:600;color:#1e293b}
+</style>
+</head>
+<body>
+
+<div class="slide bg-1 active" id="s1">
+  <div class="slide-number">1 / 14</div>
+  <div style="max-width:900px">
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem">
+      <span style="font-size:0.85rem;padding:0.35rem 1rem;border-radius:999px;background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd;font-weight:600">Master GL — ISI 2025-2026</span>
+      <span style="font-size:0.85rem;padding:0.35rem 1rem;border-radius:999px;background:#ffedd5;color:#c2410c;border:1px solid #fed7aa;font-weight:600">Papa Badara Ndiaye</span>
+    </div>
+    <h1><span class="hl">Chatbot RAG</span><br>Code de la Famille du Sénégal</h1>
+    <p class="subtitle">Question-Réponse intelligente sur le droit familial sénégalais<br>via Retrieval-Augmented Generation</p>
+    <div style="margin-top:2.5rem;display:flex;gap:1rem;flex-wrap:wrap">
+      <span class="tag tag-blue">FastAPI</span>
+      <span class="tag tag-blue">React</span>
+      <span class="tag tag-green">ChromaDB</span>
+      <span class="tag tag-purple">Mistral AI</span>
+      <span class="tag tag-orange">Sentence Transformers</span>
+      <span class="tag tag-green">Docker</span>
+    </div>
+  </div>
+</div>
+
+<div class="slide bg-2" id="s2">
+  <div class="slide-number">2 / 14</div>
+  <h2>Contexte & Problématique</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Problème</h3>
+      <p>Le Code de la Famille du Sénégal est un document juridique dense et complexe. Les citoyens, étudiants et professionnels du droit ont du mal à trouver rapidement les articles pertinents.</p>
+    </div>
+    <div class="card">
+      <h3>Solution</h3>
+      <p>Un chatbot RAG (Retrieval-Augmented Generation) qui permet d'interroger le code en langage naturel et d'obtenir des réponses précises, sourcées article par article.</p>
+    </div>
+    <div class="card">
+      <h3>Données</h3>
+      <p>Code de la Famille sénégalais — document PDF officiel contenant l'intégralité des articles régissant le droit familial au Sénégal.</p>
+    </div>
+    <div class="card">
+      <h3>Utilisateurs</h3>
+      <p>Étudiants en droit, juristes, justiciables, et toute personne cherchant à comprendre une disposition du code familial.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s3">
+  <div class="slide-number">3 / 14</div>
+  <h2>Objectifs</h2>
+  <ul style="max-width:800px;margin-top:1.5rem">
+    <li>Extraire et structurer automatiquement les articles depuis le PDF officiel</li>
+    <li>Indexer les articles dans une base vectorielle pour une recherche sémantique rapide</li>
+    <li>Permettre le question-réponse en langage naturel (français) sur le code</li>
+    <li>Garantir des réponses sourcées avec citation précise des articles</li>
+    <li>Éviter les hallucinations en contraignant le LLM aux seuls documents récupérés</li>
+    <li>Fournir une interface web intuitive avec visualiseur PDF intégré</li>
+  </ul>
+</div>
+
+<div class="slide bg-1" id="s4">
+  <div class="slide-number">4 / 14</div>
+  <h2>Architecture RAG</h2>
+  <div style="margin:2rem 0">
+    <p style="text-align:center;font-size:0.9rem;color:#94a3b8">Pipeline d'indexation (offline)</p>
+    <div class="pipeline">
+      <div class="pipe-step">PDF</div>
+      <span class="pipe-arrow">→</span>
+      <div class="pipe-step">Extraction<br><span style="font-size:0.7rem;color:#94a3b8">PyMuPDF (fitz)</span></div>
+      <span class="pipe-arrow">→</span>
+      <div class="pipe-step">Segmentation<br><span style="font-size:0.7rem;color:#94a3b8">500 tokens</span></div>
+      <span class="pipe-arrow">→</span>
+      <div class="pipe-step">Vectorisation<br><span style="font-size:0.7rem;color:#94a3b8">384-dim</span></div>
+      <span class="pipe-arrow">→</span>
+      <div class="pipe-step">ChromaDB</div>
+    </div>
+  </div>
+  <div style="margin:2rem 0">
+    <p style="text-align:center;font-size:0.9rem;color:#94a3b8">Pipeline d'inférence (temps réel)</p>
+    <div class="pipeline">
+      <div class="pipe-step">Question</div>
+      <span class="pipe-arrow">→</span>
+      <div class="pipe-step">Embedding</div>
+      <span class="pipe-arrow">→</span>
+      <div class="pipe-step">Recherche<br><span style="font-size:0.7rem;color:#94a3b8">Hybride + Reranking</span></div>
+      <span class="pipe-arrow">→</span>
+      <div class="pipe-step">Contexte</div>
+      <span class="pipe-arrow">→</span>
+      <div class="pipe-step">LLM<br><span style="font-size:0.7rem;color:#94a3b8">Mistral / OpenAI</span></div>
+      <span class="pipe-arrow">→</span>
+      <div class="pipe-step">Réponse</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:1rem">
+    <span class="tag tag-blue">6 services modulaires</span>
+    <span class="tag tag-green">API REST FastAPI</span>
+    <span class="tag tag-purple">Frontend React</span>
+    <span class="tag tag-orange">Docker</span>
+  </div>
+</div>
+
+<div class="slide" id="s5">
+  <div class="slide-number">5 / 14</div>
+  <h2>Stack Technologique</h2>
+  <div class="grid-2">
+    <div class="card"><h3>Backend</h3>
+      <div class="big">FastAPI</div>
+      <p>Python 3.12, Uvicorn, Pydantic v2</p></div>
+    <div class="card"><h3>Frontend</h3>
+      <div class="big">React 18 + Vite 5</div>
+      <p>Composants modulaires, CSS vanilla</p></div>
+    <div class="card"><h3>Vector DB</h3>
+      <div class="big">ChromaDB</div>
+      <p>Stockage persistant, recherche cosine</p></div>
+    <div class="card"><h3>LLM</h3>
+      <div class="big">Mistral / OpenAI</div>
+      <p>API distante + fallback local</p></div>
+    <div class="card"><h3>Embeddings</h3>
+      <div class="big">paraphrase-multilingual-MiniLM-L12-v2</div>
+      <p>384 dimensions, multilingue</p></div>
+    <div class="card"><h3>BM25 + Reranking</h3>
+      <div class="big">rank-bm25 + Cross-Encoder</div>
+      <p>Recherche hybride 70/30 + reranking</p></div>
+  </div>
+</div>
+
+<div class="slide bg-2" id="s6">
+  <div class="slide-number">6 / 14</div>
+  <h2>Données : Code de la Famille</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Source</h3>
+      <div class="big">PDF officiel</div>
+      <p>Code de la Famille du Sénégal — document juridique complet</p>
+    </div>
+    <div class="card">
+      <h3>Extraction</h3>
+      <div class="big">PyMuPDF (fitz) + regex</div>
+      <p>Articles détectés via <code style="color:#0369a1;background:#e0f2fe;padding:0.1rem 0.3rem;border-radius:4px">Art.</code>, <code style="color:#0369a1;background:#e0f2fe;padding:0.1rem 0.3rem;border-radius:4px">Article</code> avec métadonnées (livre, chapitre, page)</p>
+    </div>
+    <div class="card">
+      <h3>Segmentation</h3>
+      <div class="big">500 tokens / chunk</div>
+      <p>Overlap de 75 tokens pour préserver le contexte entre chunks</p>
+    </div>
+    <div class="card">
+      <h3>Format</h3>
+      <div class="big">JSON structuré</div>
+      <p>Liste d'articles avec texte, métadonnées, numérotation livres/chapitres</p>
+    </div>
+  </div>
+  <div style="margin-top:2rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1rem;font-size:0.8rem;color:#64748b;font-family:monospace">
+    Exemple : {"article": "Art. 1er", "titre": "Dispositions générales", "livre": "Livre Ier", "chapitre": "Chapitre II", "texte": "...", "page": 5}
+  </div>
+</div>
+
+<div class="slide" id="s7">
+  <div class="slide-number">7 / 14</div>
+  <h2>Fonctionnalités Clés</h2>
+  <div class="feature-list">
+    <div class="feature-item">
+      <div class="label">Recherche</div>
+      <div class="value">Hybride vectorielle + BM25</div>
+    </div>
+    <div class="feature-item">
+      <div class="label">Reranking</div>
+      <div class="value">Cross-encoder ms-marco (top 3)</div>
+    </div>
+    <div class="feature-item">
+      <div class="label">Anti-hallucination</div>
+      <div class="value">Prompt strict, T=0.1, sources obligatoires</div>
+    </div>
+    <div class="feature-item">
+      <div class="label">Visualiseur PDF</div>
+      <div class="value">PDF.js intégré, navigation page précise</div>
+    </div>
+    <div class="feature-item">
+      <div class="label">API REST</div>
+      <div class="value">11 endpoints, documentation Swagger</div>
+    </div>
+    <div class="feature-item">
+      <div class="label">Docker</div>
+      <div class="value">Déploiement one-command</div>
+    </div>
+    <div class="feature-item">
+      <div class="label">Tests</div>
+      <div class="value">40 tests unitaires + intégration</div>
+    </div>
+    <div class="feature-item">
+      <div class="label">Fallback</div>
+      <div class="value">Réponse locale si pas d'API LLM</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide bg-1" id="s8">
+  <div class="slide-number">8 / 14</div>
+  <h2>Service 1 — Extraction</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>PyMuPDF (fitz)</h3>
+      <p>Parcourt le PDF page par page, extrait le texte et la mise en page</p>
+    </div>
+    <div class="card">
+      <h3>Regex</h3>
+      <p>Détecte les articles via <code>Art. X</code>, <code>Article X</code>, <code>Art. 1er</code> et capture les métadonnées</p>
+    </div>
+    <div class="card">
+      <h3>Métadonnées</h3>
+      <p>Chaque article indexé avec son livre, chapitre, numéro d'article, page PDF</p>
+    </div>
+    <div class="card">
+      <h3>Fallback</h3>
+      <p>Si le PDF est absent, utilise <code style="color:#0369a1;background:#e0f2fe;padding:0.1rem 0.3rem;border-radius:4px">sample_articles.json</code> pour la démo</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s9">
+  <div class="slide-number">9 / 14</div>
+  <h2>Service 2 à 4 — Indexation</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Segmentation</h3>
+      <div class="big">500 tokens</div>
+      <p>Découpage avec overlap 75 tokens via AutoTokenizer du LLM. Évite la perte de contexte.</p>
+    </div>
+    <div class="card">
+      <h3>Vectorisation</h3>
+      <div class="big">384 dimensions</div>
+      <p>SentenceTransformer paraphrase-multilingual-MiniLM-L12-v2. Optimisé pour le multilingue (français).</p>
+    </div>
+    <div class="card">
+      <h3>Indexation ChromaDB</h3>
+      <div class="big">Persistant</div>
+      <p>Stockage sur disque dans <code style="color:#0369a1;background:#e0f2fe;padding:0.1rem 0.3rem;border-radius:4px">chroma_data/</code>. Survit aux redémarrages.</p>
+    </div>
+    <div class="card">
+      <h3>BM25 Index</h3>
+      <div class="big">Lexical</div>
+      <p>Index BM25 pour la recherche par mots-clés. Combiné à 30% dans la recherche hybride.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide bg-2" id="s10">
+  <div class="slide-number">10 / 14</div>
+  <h2>Service 5 — Recherche Hybride</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Vectorielle</h3>
+      <div class="big">70%</div>
+      <p>Similarité cosinus entre embedding de la question et des chunks</p>
+    </div>
+    <div class="card">
+      <h3>BM25</h3>
+      <div class="big">30%</div>
+      <p>Score lexical (mots-clés) combiné au score vectoriel</p>
+    </div>
+    <div class="card">
+      <h3>Reranking</h3>
+      <div class="big">Cross-encoder</div>
+      <p>Second passage avec ms-marco-MiniLM-L-6-v2 pour reclasser les top résultats</p>
+    </div>
+    <div class="card">
+      <h3>TOP_K</h3>
+      <div class="big">4 articles</div>
+      <p>Configurable via .env (recommandé 3-5 pour la qualité des réponses)</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s11">
+  <div class="slide-number">11 / 14</div>
+  <h2>Service 6 — Génération de Réponse</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Prompt système strict</h3>
+      <p>"Vous êtes un assistant juridique spécialisé dans le Code de la Famille du Sénégal. Répondez UNIQUEMENT à partir des articles fournis. NE JAMAIS utiliser vos connaissances personnelles."</p>
+    </div>
+    <div class="card">
+      <h3>Température</h3>
+      <div class="big">0.1</div>
+      <p>Minimise la créativité pour éviter les hallucinations. Réponses factuelles et reproductibles.</p>
+    </div>
+    <div class="card">
+      <h3>Sources</h3>
+      <div class="big">Citées</div>
+      <p>Chaque réponse inclut les articles source avec lien cliquable vers la page PDF</p>
+    </div>
+    <div class="card">
+      <h3>Fallback local</h3>
+      <p>Si aucune clé API LLM n'est configurée, le système synthétise les extraits directement</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide bg-1" id="s12">
+  <div class="slide-number">12 / 14</div>
+  <h2>Interface Utilisateur</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Chat</h3>
+      <div class="big">React</div>
+      <p>Barre latérale avec boutons d'indexation, sélecteur de mode (simple/hybride/reranking), historique des messages</p>
+    </div>
+    <div class="card">
+      <h3>Sources</h3>
+      <div class="big">Cliquables</div>
+      <p>Chaque réponse affiche les articles sources. Un clic ouvre le PDF à la page exacte.</p>
+    </div>
+    <div class="card">
+      <h3>Visualiseur PDF</h3>
+      <div class="big">PDF.js</div>
+      <p>Visionneuse intégrée dans un iframe. Navigation fluide vers l'article cité.</p>
+    </div>
+    <div class="card">
+      <h3>API</h3>
+      <div class="big">Swagger</div>
+      <p>Documentation interactive des 11 endpoints de l'API REST disponible sur /docs</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s13">
+  <div class="slide-number">13 / 14</div>
+  <h2>Exemple de Questions</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem">
+    <div class="card">
+      <h3>Mariage</h3>
+      <p>"Quel est l'âge minimum pour se marier au Sénégal selon le Code de la Famille ?"</p>
+    </div>
+    <div class="card">
+      <h3>Filiation</h3>
+      <p>"Comment établir la filiation légitime selon le code ?"</p>
+    </div>
+    <div class="card">
+      <h3>Garde d'enfants</h3>
+      <p>"Quels sont les critères pour la garde des enfants en cas de divorce ?"</p>
+    </div>
+    <div class="card">
+      <h3>Succession</h3>
+      <p>"Quelles sont les règles de dévolution successorale ?"</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide bg-1" id="s14">
+  <div class="slide-number">14 / 14</div>
+  <div class="thank-you"><span class="hl">Merci</span></div>
+  <p style="text-align:center;font-size:1.3rem;color:#64748b">Des questions ?</p>
+  <div style="display:flex;justify-content:center;gap:2rem;margin-top:2.5rem;flex-wrap:wrap">
+    <div style="text-align:center">
+      <div style="font-size:0.8rem;color:#64748b">Projet</div>
+      <div style="font-weight:600;color:#1e293b">Chatbot RAG — Code de la Famille</div>
+    </div>
+    <div style="text-align:center">
+      <div style="font-size:0.8rem;color:#94a3b8">Professeur</div>
+      <div style="font-weight:600;color:#1e293b">M. Assane BA</div>
+    </div>
+    <div style="text-align:center">
+      <div style="font-size:0.8rem;color:#94a3b8">Master</div>
+      <div style="font-weight:600;color:#1e293b">IA — ISI 2025-2026</div>
+    </div>
+  </div>
+  <div class="meta" style="text-align:center;margin-top:3rem">
+    FastAPI • React • ChromaDB • Mistral AI • Sentence Transformers • Docker
+  </div>
+</div>
+
+<div class="nav">
+  <button onclick="prevSlide()">◀ Précédent</button>
+  <span class="counter" id="counter">1 / 14</span>
+  <button onclick="nextSlide()">Suivant ▶</button>
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll('.slide');
+const counter = document.getElementById('counter');
+
+function showSlide(idx) {
+  slides.forEach(s => s.classList.remove('active'));
+  slides[idx].classList.add('active');
+  current = idx;
+  counter.textContent = `${idx + 1} / ${slides.length}`;
+}
+
+function nextSlide() { if (current < slides.length - 1) showSlide(current + 1); }
+function prevSlide() { if (current > 0) showSlide(current - 1); }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); prevSlide(); }
+});
+</script>
+
+</body>
+</html>

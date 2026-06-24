@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "id_article": "111",
+      "titre_article": "Conditions de fond du mariage",
+      "texte": "Le mariage ne peut être contracté que par un homme et une femme. Il est interdit entre ascendants et descendants en ligne directe, entre alliés en ligne directe, entre frères et sœurs, entre oncles et nièces, entre tantes et neveux.",
+      "page": 23,
+      "livre": "Livre II – Du Mariage",
+      "chapitre": "Chapitre I – Des conditions du mariage"
+    },
+    {
+      "id_article": "112",
+      "titre_article": "Âge légal du mariage",
+      "texte": "L'homme ne peut contracter mariage avant l'âge de dix-huit ans révolus. La femme ne peut contracter mariage avant l'âge de seize ans révolus. Toutefois, le Président du Tribunal peut, pour des motifs graves, accorder des dérogations à ces dispositions.",
+      "page": 23,
+      "livre": "Livre II – Du Mariage",
+      "chapitre": "Chapitre I – Des conditions du mariage"
+    },
+    {
+      "id_article": "113",
+      "titre_article": "Dispense d'âge",
+      "texte": "La dispense d'âge ne peut être accordée que sur requête des futurs époux ou de leurs représentants légaux. Le Président du Tribunal entend les intéressés et recueille les avis nécessaires avant de statuer. La décision doit être motivée.",
+      "page": 24,
+      "livre": "Livre II – Du Mariage",
+      "chapitre": "Chapitre I – Des conditions du mariage"
+    },
+    {
+      "id_article": "214",
+      "titre_article": "Des effets du mariage",
+      "texte": "Le mari est le chef de la famille. Il doit protection à sa femme, et celle-ci doit obéissance à son mari. Les époux se doivent mutuellement fidélité, secours et assistance. Ils contribuent aux charges du mariage selon leurs facultés respectives.",
+      "page": 47,
+      "livre": "Livre II – Du Mariage",
+      "chapitre": "Chapitre III – Des effets du mariage"
+    },
+    {
+      "id_article": "361",
+      "titre_article": "De la filiation",
+      "texte": "La filiation est la relation juridique qui unit un enfant à ses parents. Elle peut résulter de la procréation, de l'adoption ou de la reconnaissance volontaire. La filiation confère à l'enfant des droits et des devoirs à l'égard de ses parents et de sa famille.",
+      "page": 78,
+      "livre": "Livre III – De la Filiation",
+      "chapitre": "Chapitre I – Dispositions générales"
+    },
+    {
+      "id_article": "552",
+      "titre_article": "De la garde des enfants",
+      "texte": "En cas de séparation des parents, la garde des enfants mineurs est confiée au parent qui peut le mieux assurer leur éducation et leur protection. Le juge tient compte de l'intérêt supérieur de l'enfant et peut entendre l'enfant capable de discernement.",
+      "page": 112,
+      "livre": "Livre IV – Des Obligations alimentaires et de la garde",
+      "chapitre": "Chapitre II – De la garde"
+    },
+    {
+      "id_article": "814",
+      "titre_article": "Donation en vue du mariage",
+      "texte": "La donation en vue du mariage est un acte par lequel une personne se démet, au profit d'un futur époux, de tout ou partie de ses biens présents ou à venir. Elle peut être faite sous condition de payer toutes les dettes de la succession du donateur.",
+      "page": 104,
+      "livre": "Livre V – Des Régimes matrimoniaux",
+      "chapitre": "Chapitre IV – Des donations"
+    }
+  ]
+}
